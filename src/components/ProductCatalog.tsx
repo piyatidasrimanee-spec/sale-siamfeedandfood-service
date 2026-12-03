@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { PRODUCTS } from '../data/catalog';
+import { useEffect, useState } from 'react';
+import { PRODUCTS, PROMO_GALLERY } from '../data/catalog';
 import type { TranslationDict } from '../data/i18n';
 import type { CartMap, LangCode } from '../types';
 import { formatTHB } from '../utils/storage';
@@ -13,6 +13,12 @@ interface ProductCatalogProps {
   t: TranslationDict;
 }
 
+interface PreviewImage {
+  src: string;
+  title: string;
+  caption?: string;
+}
+
 export function ProductCatalog({
   cart,
   onUpdateQty,
@@ -24,6 +30,16 @@ export function ProductCatalog({
   const [search, setSearch] = useState('');
   const [customer, setCustomer] = useState('');
   const [feedback, setFeedback] = useState('');
+  const [preview, setPreview] = useState<PreviewImage | null>(null);
+
+  useEffect(() => {
+    if (!preview) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPreview(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [preview]);
 
   const query = search.trim().toLowerCase();
   const filteredProducts = PRODUCTS.filter(
@@ -69,6 +85,8 @@ export function ProductCatalog({
     );
   }
 
+  const pricePoster = PROMO_GALLERY[0];
+
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6">
       {/* Header & Search */}
@@ -80,103 +98,185 @@ export function ProductCatalog({
           <p className="font-body text-body-md text-light-on-surface-variant">{t.catalogDesc}</p>
         </div>
 
-        <div className="relative flex items-center w-full sm:w-72">
-          <span
-            aria-hidden="true"
-            className="material-symbols-outlined absolute left-3 text-light-outline text-body-lg"
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() =>
+              setPreview({
+                src: pricePoster.src,
+                title: pricePoster[lang] || pricePoster.th,
+                caption:
+                  lang === 'en'
+                    ? pricePoster.captionEn
+                    : lang === 'my'
+                      ? pricePoster.captionMy
+                      : pricePoster.captionTh,
+              })
+            }
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container transition-colors duration-150 font-body text-label-md whitespace-nowrap shrink-0"
           >
-            search
-          </span>
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={t.searchProdPlaceholder}
-            className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-          />
+            <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
+              image
+            </span>
+            <span>{t.viewPosterBtn}</span>
+          </button>
+
+          <div className="relative flex items-center w-full sm:w-64">
+            <span
+              aria-hidden="true"
+              className="material-symbols-outlined absolute left-3 text-light-outline text-body-lg"
+            >
+              search
+            </span>
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t.searchProdPlaceholder}
+              className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            />
+          </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Catalog Grid (15 cuts from price.jpg) */}
-        <section
-          aria-label="Chicken cuts catalog"
-          className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"
-        >
-          {filteredProducts.map((p) => {
-            const name = p[lang] || p.th;
-            const qty = cart[p.id] || 0;
-            const bagPrice = p.packKg * p.priceKg;
+        <div className="lg:col-span-8 flex flex-col gap-8">
+          {/* Catalog Grid (15 cuts from price.jpg) */}
+          <section
+            aria-label="Chicken cuts catalog"
+            className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"
+          >
+            {filteredProducts.map((p) => {
+              const name = p[lang] || p.th;
+              const qty = cart[p.id] || 0;
+              const bagPrice = p.packKg * p.priceKg;
 
-            return (
-              <article
-                key={p.id}
-                className="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col justify-between gap-3"
-              >
-                <header className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-md inline-flex items-center justify-center shrink-0">
-                      {p.id}
-                    </span>
-                    <h3 className="font-headline text-headline-sm text-light-on-surface truncate" title={name}>
-                      {name}
-                    </h3>
-                  </div>
-                  <span className="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-mono text-label-md tabular-nums shrink-0">
-                    ฿{p.priceKg}/kg
-                  </span>
-                </header>
-
-                <div className="flex items-center justify-between text-body-sm text-light-on-surface-variant">
-                  <span>
-                    {t.protein}{' '}
-                    <strong className="text-light-primary tabular-nums">{p.protein}</strong> {t.per100g}
-                  </span>
-                  <span>{t.bag}</span>
-                </div>
-
-                <footer className="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
-                  <span className="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums">
-                    ฿{bagPrice.toLocaleString()}
-                  </span>
-
-                  {qty > 0 ? (
-                    <div className="inline-flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => onUpdateQty(p.id, -1)}
-                        aria-label={`Decrease ${name}`}
-                        className="w-8 h-8 rounded bg-light-surface-container text-light-on-surface font-bold hover:bg-light-surface-container-high transition-colors"
-                      >
-                        -
-                      </button>
-                      <span className="w-7 text-center font-mono text-mono-md tabular-nums">{qty}</span>
-                      <button
-                        type="button"
-                        onClick={() => onUpdateQty(p.id, 1)}
-                        aria-label={`Increase ${name}`}
-                        className="w-8 h-8 rounded bg-light-primary text-light-on-primary font-bold hover:bg-light-primary-container transition-colors"
-                      >
-                        +
-                      </button>
+              return (
+                <article
+                  key={p.id}
+                  className="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col justify-between gap-3"
+                >
+                  <header className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-md inline-flex items-center justify-center shrink-0">
+                        {p.id}
+                      </span>
+                      <h3 className="font-headline text-headline-sm text-light-on-surface truncate" title={name}>
+                        {name}
+                      </h3>
                     </div>
-                  ) : (
+                    <span className="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-mono text-label-md tabular-nums shrink-0">
+                      ฿{p.priceKg}/kg
+                    </span>
+                  </header>
+
+                  {p.image && (
                     <button
                       type="button"
-                      onClick={() => {
-                        setFeedback('');
-                        onUpdateQty(p.id, 1);
-                      }}
-                      className="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-150 whitespace-nowrap shrink-0"
+                      onClick={() => setPreview({ src: p.image!, title: name })}
+                      className="block w-full overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-low aspect-[4/3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                     >
-                      {t.add}
+                      <img
+                        src={p.image}
+                        alt={name}
+                        className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-150"
+                      />
                     </button>
                   )}
-                </footer>
-              </article>
-            );
-          })}
-        </section>
+
+                  <div className="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+                    <span>
+                      {t.protein}{' '}
+                      <strong className="text-light-primary tabular-nums">{p.protein}</strong> {t.per100g}
+                    </span>
+                    <span>{t.bag}</span>
+                  </div>
+
+                  <footer className="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                    <span className="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums">
+                      ฿{bagPrice.toLocaleString()}
+                    </span>
+
+                    {qty > 0 ? (
+                      <div className="inline-flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => onUpdateQty(p.id, -1)}
+                          aria-label={`Decrease ${name}`}
+                          className="w-8 h-8 rounded bg-light-surface-container text-light-on-surface font-bold hover:bg-light-surface-container-high transition-colors"
+                        >
+                          -
+                        </button>
+                        <span className="w-7 text-center font-mono text-mono-md tabular-nums">{qty}</span>
+                        <button
+                          type="button"
+                          onClick={() => onUpdateQty(p.id, 1)}
+                          aria-label={`Increase ${name}`}
+                          className="w-8 h-8 rounded bg-light-primary text-light-on-primary font-bold hover:bg-light-primary-container transition-colors"
+                        >
+                          +
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFeedback('');
+                          onUpdateQty(p.id, 1);
+                        }}
+                        className="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-150 whitespace-nowrap shrink-0"
+                      >
+                        {t.add}
+                      </button>
+                    )}
+                  </footer>
+                </article>
+              );
+            })}
+          </section>
+
+          {/* Product Showcase & Promotions Gallery (All 7 attached photos) */}
+          <section aria-label={t.galleryTitle} className="flex flex-col gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-light-outline-variant pb-3">
+              <h2 className="font-headline text-headline-md text-light-on-surface">{t.galleryTitle}</h2>
+              <p className="font-body text-body-sm text-light-on-surface-variant">{t.galleryDesc}</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
+              {PROMO_GALLERY.map((item) => {
+                const title = item[lang] || item.th;
+                const caption =
+                  lang === 'en' ? item.captionEn : lang === 'my' ? item.captionMy : item.captionTh;
+                return (
+                  <article
+                    key={item.id}
+                    className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setPreview({ src: item.src, title, caption })}
+                      className="block w-full aspect-[4/3] bg-light-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    >
+                      <img
+                        src={item.src}
+                        alt={title}
+                        className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-150"
+                      />
+                    </button>
+                    <div className="p-3.5 flex flex-col gap-1">
+                      <h3 className="font-headline text-label-lg text-light-on-surface truncate" title={title}>
+                        {title}
+                      </h3>
+                      <p className="font-body text-body-sm text-light-on-surface-variant line-clamp-2">
+                        {caption}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        </div>
 
         {/* Sticky Order Summary Cart */}
         <aside className="lg:col-span-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4 lg:sticky lg:top-24">
@@ -300,6 +400,52 @@ export function ProductCatalog({
           )}
         </aside>
       </div>
+
+      {/* Lightbox Modal for full-size poster / product viewing */}
+      {preview && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={preview.title}
+          onClick={() => setPreview(null)}
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-3xl w-full max-h-[90vh] rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col"
+          >
+            <div className="px-4 py-3 border-b border-light-outline-variant flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-headline text-headline-sm text-light-on-surface truncate">
+                  {preview.title}
+                </p>
+                {preview.caption && (
+                  <p className="font-body text-body-sm text-light-on-surface-variant truncate">
+                    {preview.caption}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreview(null)}
+                aria-label={t.closePreview}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high shrink-0"
+              >
+                <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
+                  close
+                </span>
+              </button>
+            </div>
+            <div className="p-4 overflow-auto flex items-center justify-center bg-light-surface-container-low">
+              <img
+                src={preview.src}
+                alt={preview.title}
+                className="max-h-[75vh] w-auto object-contain rounded"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

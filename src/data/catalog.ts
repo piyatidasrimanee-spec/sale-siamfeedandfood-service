@@ -1,7 +1,80 @@
-import type { ChickenProduct, QuotationItem, Transaction } from '../types';
+import brandLogoImg from '../assets/images/kainumchok_brand_logo_1796285984206.jpg';
+import type { ChickenProduct, PromoShowcaseItem, QuotationItem, Transaction } from '../types';
 
-export const BRAND_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrC5bDPG4SyOuyDV-hMTMJBwLCUBtiyaE5-zu5bzWtZeYTt7tdJwhtimxp4vZ-31avsUya4F5dbdMmQL-Z3Gjqnm2q7BCZRGy6bJCKQ9X58nx5ZX3jYLwH8L67HvRpLsTcsLsr5Q7BNaCvRuJmCttOtTrXmAC3DLyx_13g4QRvwVSAftntAohw_hbsxBfrCqgx3RzY5V8iRJ9QXSKs3Jr_A5wn4QC914fOaGAK7RL_iffhwR4IGQCSI1mAFT';
+export const BRAND_LOGO_URL = brandLogoImg;
+
+export const PROMO_GALLERY: PromoShowcaseItem[] = [
+  {
+    id: 'price-guide',
+    src: '/assets/aistudio/price_12d0cced.jpg',
+    th: 'ตารางโปรตีน 15 ชิ้นส่วนไก่สด',
+    en: '15 High-Protein Chicken Cuts Guide',
+    my: 'ကြက်သား ၁၅ မျိုး ပရိုတင်းလမ်းညွှန်',
+    captionTh: 'ข้อมูลโภชนาการต่อ 100 กรัม (price.jpg)',
+    captionEn: 'Protein nutrition per 100g',
+    captionMy: '100g လျှင် ပရိုတင်းပါဝင်မှု',
+  },
+  {
+    id: 'promo-1',
+    src: '/assets/aistudio/Product_1_0_303b22ce.jpg',
+    th: 'ไก่ขุนไหว้เจ้าแช่แข็ง',
+    en: 'Whole Frozen Chicken with Giblet',
+    my: 'အေးခဲကြက်တစ်ကောင်လုံး',
+    captionTh: 'โปรโมชันพิเศษ 85.-/กก. (ปกติ 89.-/กก.)',
+    captionEn: 'Special 85 THB/kg (Reg. 89 THB/kg)',
+    captionMy: 'အထူးဈေး 85 ဘတ်/ကီလို',
+  },
+  {
+    id: 'promo-2',
+    src: '/assets/aistudio/Product_2_0_8fcce7e6.jpg',
+    th: 'ไก่ย่างเขาสวนกวาง (หมักหนีบไม้)',
+    en: 'Khao Suan Kwang Grilled Chicken',
+    my: 'ခေါင်ဆွန်ကွမ်း ကြက်ကင်',
+    captionTh: 'เนื้อไก่นุ่ม หนึบ หอมเครื่องเทศ กลมกล่อมทุกคำ',
+    captionEn: 'Tender spiced traditional grilled chicken',
+    captionMy: 'နူးညံ့မွှေးကြိုင်သော ကြက်ကင်',
+  },
+  {
+    id: 'promo-3',
+    src: '/assets/aistudio/Product_3_0_1eb89d95.jpg',
+    th: 'ไก่ย่างเขาสวนกวาง มาตรฐาน EVAP & GMP',
+    en: 'Khao Suan Kwang Grilled Chicken (EVAP & GMP)',
+    my: 'EVAP & GMP အဆင့်မီ ကြက်ကင်',
+    captionTh: 'เลี้ยงในฟาร์มระบบปิด รับรอง GMP / ISO',
+    captionEn: 'Closed-farm raised, GMP & ISO certified',
+    captionMy: 'GMP / ISO အသိအမှတ်ပြု',
+  },
+  {
+    id: 'promo-4',
+    src: '/assets/aistudio/Product_4_0_1e0c7ea4.jpg',
+    th: 'เครื่องในผ่าคัดใหญ่ (โปรโมชัน)',
+    en: 'Split Giblets Large Grade (Promo)',
+    my: 'ကြက်ကလီစာ အကြီး (ပရိုမိုးရှင်း)',
+    captionTh: 'ลดราคา 65.-/กก. (จากปกติ 75.-)',
+    captionEn: 'Promo 65 THB/kg (Reg. 75 THB)',
+    captionMy: 'လျှော့ဈေး 65 ဘတ်/ကီလို',
+  },
+  {
+    id: 'promo-5',
+    src: '/assets/aistudio/Product_5_0_399e2f81.jpg',
+    th: 'สะโพกไก่เนื้อ',
+    en: 'Fresh Chicken Thigh',
+    my: 'ကြက်တင်ပါးသား',
+    captionTh: 'สะอาด คุณภาพดี ผ่านมาตรฐานระดับสากล',
+    captionEn: 'Clean, international food safety standard',
+    captionMy: 'သန့်ရှင်းလတ်ဆတ်သော ကြက်တင်ပါး',
+  },
+  {
+    id: 'promo-6',
+    src: '/assets/aistudio/Product_6_0_a947fe6f.jpg',
+    th: 'น่องติดสะโพกเลาะกระดูก (หมักพร้อมทอด)',
+    en: 'Boneless Marinated Leg Quarter',
+    my: 'အရိုးထုတ်ပြီးသား ကြက်ပေါင်',
+    captionTh: 'หมักพร้อมเครื่องเทศ สำหรับเมนูข้าวมันไก่ทอด',
+    captionEn: 'Pre-marinated, ready to fry for chicken rice',
+    captionMy: 'ကြော်ရန်အသင့် ဟင်းခတ်ပြီးသား',
+  },
+];
 
 export const LEDGER_CATEGORIES = [
   'ขายส่งชิ้นส่วนไก่สด',
@@ -57,9 +130,9 @@ export const PRODUCTS: ChickenProduct[] = [
   { id: '06', th: 'ปีกกลาง', en: 'Mid-Joint Wing', my: 'ကြက်တောင်ပံအလယ်ပိုင်း', protein: 19, packKg: 5, priceKg: 123 },
   { id: '07', th: 'ปีกปลาย', en: 'Wing Tip & Mid', my: 'ကြက်တောင်ပံအဖျား', protein: 17, packKg: 5, priceKg: 103 },
   { id: '08', th: 'ปลายปีก', en: 'Chicken Wing Tip', my: 'ကြက်တောင်ပံဖျား', protein: 16, packKg: 5, priceKg: 17 },
-  { id: '09', th: 'น่องติดสะโพก', en: 'Whole Leg Quarter', my: 'ကြက်ပေါင်တစ်ခြမ်း', protein: 19, packKg: 5, priceKg: 87 },
+  { id: '09', th: 'น่องติดสะโพก', en: 'Whole Leg Quarter', my: 'ကြက်ပေါင်တစ်ခြမ်း', protein: 19, packKg: 5, priceKg: 87, image: '/assets/aistudio/Product_6_0_a947fe6f.jpg' },
   { id: '10', th: 'น่อง', en: 'Chicken Drumstick', my: 'ကြက်ပေါင်', protein: 19, packKg: 5, priceKg: 82 },
-  { id: '11', th: 'สะโพก', en: 'Chicken Thigh', my: 'ကြက်တင်ပါး', protein: 18, packKg: 5, priceKg: 93 },
+  { id: '11', th: 'สะโพก', en: 'Chicken Thigh', my: 'ကြက်တင်ပါး', protein: 18, packKg: 5, priceKg: 93, image: '/assets/aistudio/Product_5_0_399e2f81.jpg' },
   { id: '12', th: 'โครง', en: 'Chicken Carcass / Frame', my: 'ကြက်ရိုး', protein: 15, packKg: 5, priceKg: 20 },
   { id: '13', th: 'ขาซี (A/AA)', en: 'Chicken Feet Grade A/AA', my: 'ကြက်ခြေထောက် (A/AA)', protein: 18, packKg: 5, priceKg: 47 },
   { id: '14', th: 'ข้อ (สั้น/เต็ม)', en: 'Chicken Joint / Knee', my: 'ကြက်အဆစ်', protein: 16, packKg: 5, priceKg: 57 },

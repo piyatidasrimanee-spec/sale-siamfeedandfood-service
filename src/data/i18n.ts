@@ -55,6 +55,10 @@ export interface TranslationDict {
   unitKg: string;
   defaultCustomer: string;
   emptyCartText: string;
+  viewPosterBtn: string;
+  galleryTitle: string;
+  galleryDesc: string;
+  closePreview: string;
   // Quotation
   quoteTitle: string;
   quoteDesc: string;
@@ -137,6 +141,10 @@ export const I18N: Record<LangCode, TranslationDict> = {
     unitKg: 'กก.',
     defaultCustomer: 'ลูกค้าทั่วไป',
     emptyCartText: 'ยังไม่มีสินค้าในตะกร้า',
+    viewPosterBtn: 'ดูโปสเตอร์ (price.jpg)',
+    galleryTitle: 'ภาพสินค้าและโปรโมชันแนะนำ',
+    galleryDesc: 'คลิกที่ภาพเพื่อดูรายละเอียดขนาดเต็ม',
+    closePreview: 'ปิดหน้าต่าง',
     quoteTitle: 'สร้างใบเสนอราคา (ต้นแบบ เสนอราคา 69)',
     quoteDesc: 'ปรับแก้ราคาและเงื่อนไขสำหรับลูกค้า พร้อมบันทึกเก็บในเครื่องและซิงค์ขึ้น Firebase',
     btnSaveQuote: 'บันทึกใบเสนอราคา',
@@ -215,6 +223,10 @@ export const I18N: Record<LangCode, TranslationDict> = {
     unitKg: 'kg',
     defaultCustomer: 'Walk-in Customer',
     emptyCartText: 'No items in order yet',
+    viewPosterBtn: 'View Price Poster',
+    galleryTitle: 'Product Showcase & Promotions',
+    galleryDesc: 'Click any image to view full details',
+    closePreview: 'Close',
     quoteTitle: 'Quotation Builder (Template 69)',
     quoteDesc: 'Edit wholesale chicken prices and customer terms, saved locally and synced to Firebase.',
     btnSaveQuote: 'Save Quotation',
@@ -293,6 +305,10 @@ export const I18N: Record<LangCode, TranslationDict> = {
     unitKg: 'ကီလို',
     defaultCustomer: 'ပုံမှန်ဖောက်သည်',
     emptyCartText: 'မှာယူထားသော ပစ္စည်းမရှိသေးပါ',
+    viewPosterBtn: 'ဈေးနှုန်းပိုစတာကြည့်ရန်',
+    galleryTitle: 'ကုန်ပစ္စည်းဓာတ်ပုံများနှင့် ပရိုမိုးရှင်းများ',
+    galleryDesc: 'ပုံအပြည့်ကြည့်ရန် နှိပ်ပါ',
+    closePreview: 'ပိတ်မည်',
     quoteTitle: 'ဈေးနှုန်းလွှာ ပြုလုပ်ရန် (ပုံစံ 69)',
     quoteDesc: 'ဖောက်သည်အတွက် ကြက်သားဈေးနှုန်းများကို ပြင်ဆင်ပြီး စက်ထဲတွင် သိမ်းဆည်းပါ။',
     btnSaveQuote: 'ဈေးနှုန်းလွှာ သိမ်းမည်',

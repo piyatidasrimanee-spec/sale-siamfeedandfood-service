@@ -23,6 +23,18 @@ export interface ChickenProduct {
   protein: number;
   packKg: number;
   priceKg: number;
+  image?: string;
+}
+
+export interface PromoShowcaseItem {
+  id: string;
+  src: string;
+  th: string;
+  en: string;
+  my: string;
+  captionTh: string;
+  captionEn: string;
+  captionMy: string;
 }
 
 export type CartMap = Record<string, number>;
